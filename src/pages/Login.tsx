@@ -80,9 +80,14 @@ const Login: React.FC = () => {
             mt: 3,
             py: 1.5,
             fontWeight: "bold",
-            background: "linear-gradient(45deg, #667eea 30%, #764ba2 90%)",
+            color: "#000",
+            background:
+              "linear-gradient(180deg, #FF9933 0%, #FFFFFF 50%, #138808 100%)",
+            boxShadow: "0 4px 10px rgba(0,0,0,0.25)",
             "&:hover": {
-              background: "linear-gradient(45deg, #5568d3 30%, #653a8b 90%)",
+              background:
+                "linear-gradient(180deg, #e68a2e 0%, #f2f2f2 50%, #107307 100%)",
+              boxShadow: "0 6px 14px rgba(0,0,0,0.35)",
             },
           }}
           onClick={() => navigate("/home/vote")}

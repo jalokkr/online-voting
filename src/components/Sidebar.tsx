@@ -33,6 +33,7 @@ const Sidebar: React.FC = () => {
 
   const handleLogout = () => {
     navigate("/");
+    localStorage.removeItem("userVotes");
   };
 
   return (
@@ -42,8 +43,9 @@ const Sidebar: React.FC = () => {
         "& .MuiDrawer-paper": {
           width: 260,
           boxSizing: "border-box",
-          background: "linear-gradient(180deg, #667eea 0%, #764ba2 100%)",
-          color: "white",
+          background:
+            "linear-gradient(180deg, #FF9933 0%, #FFFFFF 50%, #138808 100%)",
+          color: "#000",
         },
       }}
     >
@@ -121,7 +123,7 @@ const Sidebar: React.FC = () => {
           </ListItemIcon>
           <ListItemText
             primary="Logout"
-            primaryTypographyProps={{ fontWeight: 500 }}
+            primaryTypographyProps={{ fontWeight: 500, color: "white" }}
           />
         </ListItemButton>
       </Box>

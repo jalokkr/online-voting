@@ -7,6 +7,7 @@ import {
   Chip,
   Divider,
 } from "@mui/material";
+import { useEffect, useState } from "react";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
@@ -22,33 +23,15 @@ interface VoteRecord {
 }
 
 const MyVotes: React.FC = () => {
-  // Sample data - in real app, this would come from backend
-  const votes: VoteRecord[] = [
-    {
-      id: 1,
-      electionType: "Lok Sabha Election",
-      constituency: "Darbhanga",
-      party: "Bharatiya Janata Party (BJP)",
-      date: "15 Nov 2024",
-      status: "Verified",
-    },
-    {
-      id: 2,
-      electionType: "Vidhan Sabha Election",
-      constituency: "Darbhanga City",
-      party: "Janata Dal (United)",
-      date: "10 Oct 2024",
-      status: "Verified",
-    },
-    {
-      id: 3,
-      electionType: "University Election",
-      constituency: "Delhi University",
-      party: "Rahul Sharma - President",
-      date: "05 Sep 2024",
-      status: "Verified",
-    },
-  ];
+  const [votes, setVotes] = useState<VoteRecord[]>([]);
+
+  // Load votes from localStorage
+  useEffect(() => {
+    const savedVotes = localStorage.getItem("userVotes");
+    if (savedVotes) {
+      setVotes(JSON.parse(savedVotes));
+    }
+  }, []);
 
   return (
     <Box>
